@@ -1,0 +1,121 @@
+/* ===== Theme vert pastel et bleu clair (commun) + une ambiance par page ===== */
+/* Hors cours : @import = charger une police Google (Sora pour les titres, Nunito pour le texte) */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Nunito:wght@400;600;700&display=swap');
+/* Hors cours : variables CSS. Chaque page (body.d, body.t, body.e) redefinit des variables = une ambiance differente */
+:root{--pr:#2e7d5b;--p2:#3b8fbf;--pd:#1b4332;--ac:#74c69d;--pl:#d8f3dc;--tx:#1f4a3f;--mu:#4b7a77;--line:#cde7dc;--b1:#e0f2fe;--b2:#d8f3dc;--b3:#bae6fd;--c1:#eefaf2;--c2:#e6f4fd;--h1:#b7e4c7;--h2:#bae6fd;--h3:#95d5b2}
+body.d{--pr:#4f7f72;--p2:#5b8fa3;--ac:#a8cfc0;--pl:#e3f1ec;--b1:#e6eef0;--b2:#e4f1ea;--b3:#d3e6ef;--c1:#eef5f2;--c2:#eaf3f8;--h1:#cfe3da;--h2:#d3e6ef;--h3:#bcd3cc}
+body.t{--pr:#2a7f6f;--p2:#2f8fc0;--ac:#7dd3fc;--pl:#d4f1e4;--b1:#e0f2fe;--b2:#dcf5e8;--b3:#bae6fd;--c1:#e8f8f0;--c2:#e3f3fd;--h1:#b7e4c7;--h2:#7dd3fc;--h3:#d8f3dc}
+body.e{--pr:#1f8a5b;--p2:#2b9ad1;--ac:#74c69d;--pl:#d8f3dc;--b1:#eaf8ff;--b2:#e2f7ea;--b3:#c9ecff;--c1:#f0fbf4;--c2:#e8f6ff;--h1:#a7e0bf;--h2:#8fd3f4;--h3:#e0f2fe}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+/* Hors cours : cursor:url(...) = curseur vert et bleu personnalise */
+body{margin:0;background:linear-gradient(120deg,var(--b1),var(--b2),var(--b3),var(--b1)) 0 0/400% 400%;animation:flow 22s ease infinite;color:var(--tx);font:18px/1.75 'Nunito','Segoe UI',sans-serif;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 2l20 9-9 3-3 10z' fill='%232e7d5b' stroke='%23d8f3dc' stroke-width='2'/%3E%3C/svg%3E") 3 2,auto}
+a,summary,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 2l20 9-9 3-3 10z' fill='%2374c69d' stroke='%232e7d5b' stroke-width='2'/%3E%3C/svg%3E") 3 2,pointer}
+::selection{background:var(--ac);color:var(--pd)}
+/* Hors cours : fond theme IA = reseau de neurones (image SVG qui se repete et defile) + faisceau qui balaie la page + halos qui flottent */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke='%232e7d5b' stroke-opacity='.16' stroke-width='1.3' fill='none'%3E%3Cpath d='M28 42L112 92L192 52L214 152L122 204L40 172Z'/%3E%3Cpath d='M112 92L122 204M112 92L40 172M192 52L122 204M28 42L214 152'/%3E%3C/g%3E%3Cg fill='%232e7d5b' fill-opacity='.38'%3E%3Ccircle cx='28' cy='42' r='4'/%3E%3Ccircle cx='112' cy='92' r='5'/%3E%3Ccircle cx='192' cy='52' r='4'/%3E%3Ccircle cx='214' cy='152' r='4'/%3E%3Ccircle cx='122' cy='204' r='5'/%3E%3Ccircle cx='40' cy='172' r='4'/%3E%3C/g%3E%3Cg fill='%2374c69d'%3E%3Ccircle cx='112' cy='92' r='2.2'/%3E%3Ccircle cx='122' cy='204' r='2.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 240px;animation:netmove 50s linear infinite}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 25%,#95d5b266,transparent 40%),radial-gradient(circle at 85% 70%,#7dd3fc77,transparent 45%),radial-gradient(circle at 60% 10%,#2e7d5b22,transparent 35%);animation:drift 14s ease-in-out infinite alternate}
+html::before{content:"";position:fixed;left:0;right:0;top:0;height:180px;z-index:-1;background:linear-gradient(transparent,#3b8fbf22,transparent);animation:scan 9s linear infinite}
+h1,h2,h3{font-family:'Sora','Segoe UI',sans-serif;letter-spacing:-.01em}
+/* Flexbox : header, nav, main, footer */
+header{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:1.5rem;padding:3rem 1rem;text-align:center;color:var(--pd);background:linear-gradient(120deg,var(--h1),var(--h2),var(--h3),var(--h1));background-size:300% 300%;animation:flow 10s ease infinite}
+header::before,header::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#ffffff88;animation:bubble 9s ease-in-out infinite alternate}
+header::before{left:-60px;top:-90px}
+header::after{right:-40px;bottom:-110px;animation-delay:-4s}
+header>*{position:relative;z-index:1}
+header h1{margin:0;font-size:clamp(1.8rem,5vw,3.2rem);font-weight:800}
+header p{margin:.3rem 0 0;font-weight:700}
+/* effet machine a ecrire : curseur clignotant apres le sous-titre */
+header p::after{content:"\258D";margin-left:.3rem;animation:blink 1s steps(2) infinite}
+.logo{font-size:4.5rem;filter:drop-shadow(0 6px 10px #2e7d5b55);animation:float 3s ease-in-out infinite}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;padding:.7rem;background:linear-gradient(90deg,var(--pr),var(--p2));position:sticky;top:0;z-index:9;box-shadow:0 6px 18px -8px var(--pr)}
+nav a{padding:.45rem 1.1rem;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;transition:background .3s,transform .3s}
+nav a:hover{background:#ffffff33;transform:translateY(-3px)}
+main{display:flex;gap:1.5rem;max-width:1200px;margin:auto;padding:1.5rem}
+section,article,aside{background:#f1faf6;border-radius:22px;padding:1.4rem 1.7rem;border:1px solid var(--line);box-shadow:0 14px 30px -20px var(--pr)}
+/* Hors cours : animation + @keyframes (apparition en glissant) */
+section{animation:up .8s both}
+section:nth-of-type(2){animation-delay:.2s}
+section:nth-of-type(3){animation-delay:.4s}
+section:nth-of-type(odd){background:linear-gradient(135deg,var(--c1),var(--c2))}
+section:nth-of-type(even){background:linear-gradient(135deg,var(--c2),var(--c1))}
+h2{font-size:1.7rem;font-weight:800;color:var(--pr)}
+h2::before{content:"\2726 ";color:var(--ac);display:inline-block;animation:spin 6s linear infinite}
+section:hover h2::before{animation-duration:1.2s}
+h3{color:var(--p2);font-size:1.25rem}
+mark{background:var(--pl);color:var(--pd);border-radius:6px;padding:0 .35rem;font-weight:700}
+footer{display:flex;flex-wrap:wrap;justify-content:space-around;gap:1rem;padding:1.6rem;background:linear-gradient(120deg,var(--pr),var(--p2))}
+footer a{color:var(--pl);font-weight:700;text-decoration:none;background:linear-gradient(#fff,#fff) 0 100%/0 2px no-repeat;transition:background-size .3s,color .3s}
+footer a:hover{background-size:100% 2px;color:#fff}
+a[href^="http"]::after{content:" \2197";font-size:.8em}
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 16px #0000}}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.15)}}
+@keyframes bubble{to{transform:translate(40px,30px) scale(1.25)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes netmove{to{background-position:240px 240px}}
+@keyframes rain{to{background-position:0 140px}}
+@keyframes rise{to{background-position:0 -240px}}
+@keyframes scan{from{transform:translateY(-180px)}to{transform:translateY(100vh)}}
+@keyframes prog{to{transform:scaleX(1)}}
+/* Hors cours : animation liee au defilement (navigateurs recents) : barre de progression + apparition des sections */
+@supports (animation-timeline:scroll()){
+html::after{content:"";position:fixed;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--pr),var(--ac));transform:scaleX(0);transform-origin:left;z-index:30;animation:prog linear both;animation-timeline:scroll()}
+section{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%;animation-delay:0s}}
+/* Hors cours : media queries (responsive) */
+@media(max-width:768px){header,main{flex-direction:column}main{padding:.8rem}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Pages des categories ===== */
+.contenu{flex:1;display:flex;flex-direction:column;gap:1.5rem;min-width:0}
+/* Hors cours : @property permet d'animer un angle -> bordure en degrade conique qui tourne autour de la video */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes rot{to{--ang:360deg}}
+aside{flex:0 0 340px;align-self:flex-start;position:sticky;top:76px;border:3px solid transparent;background:linear-gradient(135deg,var(--c1),var(--c2)) padding-box,conic-gradient(from var(--ang),var(--pr),var(--ac),#bfe0ef,var(--pr)) border-box;animation:up .8s .3s both,rot 5s linear infinite}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+figure{margin:0}
+figcaption{font-size:.9rem;color:var(--mu);margin-top:.5rem}
+section>article{background:#ffffffaa;margin-bottom:1rem;border-left:5px solid var(--ac);transition:transform .3s,box-shadow .3s}
+section>article:hover{transform:translateY(-6px);box-shadow:0 14px 34px -14px var(--pr)}
+article h3+p::first-letter{float:left;font:800 2.6rem/1 'Sora',sans-serif;margin-right:.4rem;color:var(--pr)}
+.jobs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+.jobs li{flex:1 1 240px;padding:1.1rem;border-radius:16px;background:#ffffffcc;border:1px solid var(--line);border-top:4px solid var(--pr);transition:transform .3s,box-shadow .3s,opacity .3s,filter .3s}
+.jobs li:nth-child(even){border-top-color:var(--ac);background:#e6f4fd}
+.jobs li:nth-child(3n){border-top-color:#a9cfc0;background:var(--pl)}
+.jobs li:hover{transform:scale(1.05) rotate(-1deg);box-shadow:0 12px 26px -14px var(--pr)}
+.jobs p{margin:.4rem 0 0;color:var(--mu)}
+.badge.text-bg-info{background-color:var(--pl)!important;color:var(--pd)!important;border:1px solid var(--ac)}
+ol li{margin-bottom:.4rem}
+ol li::marker{color:var(--pr);font-weight:800}
+@media(max-width:768px){aside{flex-basis:auto;position:static}}
+
+/* ===== AMBIANCE 1 : disparition (gris doux : le code binaire tombe et s'efface) ===== */
+@keyframes fade{50%{opacity:.25;filter:blur(3px) grayscale(1);transform:scale(.85)}}
+body.d::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg font-family='monospace' font-size='15' fill='%234f7f72' fill-opacity='.4'%3E%3Ctext x='6' y='22'%3E1 0 1 1 0 1%3C/text%3E%3Ctext x='26' y='50'%3E0 1 0 0 1%3C/text%3E%3Ctext x='2' y='78'%3E1 1 0 1 0 0%3C/text%3E%3Ctext x='30' y='106'%3E0 0 1 0 1%3C/text%3E%3Ctext x='10' y='134'%3E1 0 1 0 1 1%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/140px 140px;animation:rain 4s linear infinite;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+body.d .logo{animation:fade 3.5s ease-in-out infinite}
+body.d h2::before{content:"\2716 ";animation:blink 2s steps(2) infinite}
+body.d section>article{border-left-style:dashed}
+body.d .jobs li:hover{opacity:.65;filter:grayscale(.9);transform:scale(.97)}
+
+/* ===== AMBIANCE 2 : transformation (bleu-vert : le reseau de neurones tourne et se transforme) ===== */
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes morph{50%{border-radius:44px 10px 44px 10px}}
+body.t::before{inset:-40%;animation:turn 70s linear infinite}
+body.t .logo{animation:spin 4s linear infinite}
+body.t h2::before{content:"\21BB "}
+body.t .jobs li{animation:morph 6s ease-in-out infinite}
+body.t .jobs li:nth-child(even){animation-delay:-3s}
+
+/* ===== AMBIANCE 3 : emergence (plus lumineux : le reseau monte et scintille) ===== */
+@keyframes twinkle{from{opacity:.25}to{opacity:.9}}
+@keyframes launch{0%,100%{transform:translateY(8px) scale(.9)}60%{transform:translateY(-20px) scale(1.12) rotate(-6deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}}
+body.e::before{animation:rise 30s linear infinite,twinkle 3s ease-in-out infinite alternate}
+body.e .logo{animation:launch 2.6s ease-in-out infinite}
+body.e .jobs li{animation:pop .7s backwards}
+body.e .jobs li:nth-child(2){animation-delay:.15s}
+body.e .jobs li:nth-child(3){animation-delay:.3s}
+body.e .jobs li:nth-child(4){animation-delay:.45s}

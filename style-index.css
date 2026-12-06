@@ -1,0 +1,93 @@
+/* ===== Theme vert pastel et bleu clair (commun) + une ambiance par page ===== */
+/* Hors cours : @import = charger une police Google (Sora pour les titres, Nunito pour le texte) */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Nunito:wght@400;600;700&display=swap');
+/* Hors cours : variables CSS. Chaque page (body.d, body.t, body.e) redefinit des variables = une ambiance differente */
+:root{--pr:#2e7d5b;--p2:#3b8fbf;--pd:#1b4332;--ac:#74c69d;--pl:#d8f3dc;--tx:#1f4a3f;--mu:#4b7a77;--line:#cde7dc;--b1:#e0f2fe;--b2:#d8f3dc;--b3:#bae6fd;--c1:#eefaf2;--c2:#e6f4fd;--h1:#b7e4c7;--h2:#bae6fd;--h3:#95d5b2}
+body.d{--pr:#4f7f72;--p2:#5b8fa3;--ac:#a8cfc0;--pl:#e3f1ec;--b1:#e6eef0;--b2:#e4f1ea;--b3:#d3e6ef;--c1:#eef5f2;--c2:#eaf3f8;--h1:#cfe3da;--h2:#d3e6ef;--h3:#bcd3cc}
+body.t{--pr:#2a7f6f;--p2:#2f8fc0;--ac:#7dd3fc;--pl:#d4f1e4;--b1:#e0f2fe;--b2:#dcf5e8;--b3:#bae6fd;--c1:#e8f8f0;--c2:#e3f3fd;--h1:#b7e4c7;--h2:#7dd3fc;--h3:#d8f3dc}
+body.e{--pr:#1f8a5b;--p2:#2b9ad1;--ac:#74c69d;--pl:#d8f3dc;--b1:#eaf8ff;--b2:#e2f7ea;--b3:#c9ecff;--c1:#f0fbf4;--c2:#e8f6ff;--h1:#a7e0bf;--h2:#8fd3f4;--h3:#e0f2fe}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+/* Hors cours : cursor:url(...) = curseur vert et bleu personnalise */
+body{margin:0;background:linear-gradient(120deg,var(--b1),var(--b2),var(--b3),var(--b1)) 0 0/400% 400%;animation:flow 22s ease infinite;color:var(--tx);font:18px/1.75 'Nunito','Segoe UI',sans-serif;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 2l20 9-9 3-3 10z' fill='%232e7d5b' stroke='%23d8f3dc' stroke-width='2'/%3E%3C/svg%3E") 3 2,auto}
+a,summary,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 2l20 9-9 3-3 10z' fill='%2374c69d' stroke='%232e7d5b' stroke-width='2'/%3E%3C/svg%3E") 3 2,pointer}
+::selection{background:var(--ac);color:var(--pd)}
+/* Hors cours : fond theme IA = reseau de neurones (image SVG qui se repete et defile) + faisceau qui balaie la page + halos qui flottent */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke='%232e7d5b' stroke-opacity='.16' stroke-width='1.3' fill='none'%3E%3Cpath d='M28 42L112 92L192 52L214 152L122 204L40 172Z'/%3E%3Cpath d='M112 92L122 204M112 92L40 172M192 52L122 204M28 42L214 152'/%3E%3C/g%3E%3Cg fill='%232e7d5b' fill-opacity='.38'%3E%3Ccircle cx='28' cy='42' r='4'/%3E%3Ccircle cx='112' cy='92' r='5'/%3E%3Ccircle cx='192' cy='52' r='4'/%3E%3Ccircle cx='214' cy='152' r='4'/%3E%3Ccircle cx='122' cy='204' r='5'/%3E%3Ccircle cx='40' cy='172' r='4'/%3E%3C/g%3E%3Cg fill='%2374c69d'%3E%3Ccircle cx='112' cy='92' r='2.2'/%3E%3Ccircle cx='122' cy='204' r='2.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 240px;animation:netmove 50s linear infinite}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 25%,#95d5b266,transparent 40%),radial-gradient(circle at 85% 70%,#7dd3fc77,transparent 45%),radial-gradient(circle at 60% 10%,#2e7d5b22,transparent 35%);animation:drift 14s ease-in-out infinite alternate}
+html::before{content:"";position:fixed;left:0;right:0;top:0;height:180px;z-index:-1;background:linear-gradient(transparent,#3b8fbf22,transparent);animation:scan 9s linear infinite}
+h1,h2,h3{font-family:'Sora','Segoe UI',sans-serif;letter-spacing:-.01em}
+/* Flexbox : header, nav, main, footer */
+header{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:1.5rem;padding:3rem 1rem;text-align:center;color:var(--pd);background:linear-gradient(120deg,var(--h1),var(--h2),var(--h3),var(--h1));background-size:300% 300%;animation:flow 10s ease infinite}
+header::before,header::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#ffffff88;animation:bubble 9s ease-in-out infinite alternate}
+header::before{left:-60px;top:-90px}
+header::after{right:-40px;bottom:-110px;animation-delay:-4s}
+header>*{position:relative;z-index:1}
+header h1{margin:0;font-size:clamp(1.8rem,5vw,3.2rem);font-weight:800}
+header p{margin:.3rem 0 0;font-weight:700}
+/* effet machine a ecrire : curseur clignotant apres le sous-titre */
+header p::after{content:"\258D";margin-left:.3rem;animation:blink 1s steps(2) infinite}
+.logo{font-size:4.5rem;filter:drop-shadow(0 6px 10px #2e7d5b55);animation:float 3s ease-in-out infinite}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;padding:.7rem;background:linear-gradient(90deg,var(--pr),var(--p2));position:sticky;top:0;z-index:9;box-shadow:0 6px 18px -8px var(--pr)}
+nav a{padding:.45rem 1.1rem;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;transition:background .3s,transform .3s}
+nav a:hover{background:#ffffff33;transform:translateY(-3px)}
+main{display:flex;gap:1.5rem;max-width:1200px;margin:auto;padding:1.5rem}
+section,article,aside{background:#f1faf6;border-radius:22px;padding:1.4rem 1.7rem;border:1px solid var(--line);box-shadow:0 14px 30px -20px var(--pr)}
+/* Hors cours : animation + @keyframes (apparition en glissant) */
+section{animation:up .8s both}
+section:nth-of-type(2){animation-delay:.2s}
+section:nth-of-type(3){animation-delay:.4s}
+section:nth-of-type(odd){background:linear-gradient(135deg,var(--c1),var(--c2))}
+section:nth-of-type(even){background:linear-gradient(135deg,var(--c2),var(--c1))}
+h2{font-size:1.7rem;font-weight:800;color:var(--pr)}
+h2::before{content:"\2726 ";color:var(--ac);display:inline-block;animation:spin 6s linear infinite}
+section:hover h2::before{animation-duration:1.2s}
+h3{color:var(--p2);font-size:1.25rem}
+mark{background:var(--pl);color:var(--pd);border-radius:6px;padding:0 .35rem;font-weight:700}
+footer{display:flex;flex-wrap:wrap;justify-content:space-around;gap:1rem;padding:1.6rem;background:linear-gradient(120deg,var(--pr),var(--p2))}
+footer a{color:var(--pl);font-weight:700;text-decoration:none;background:linear-gradient(#fff,#fff) 0 100%/0 2px no-repeat;transition:background-size .3s,color .3s}
+footer a:hover{background-size:100% 2px;color:#fff}
+a[href^="http"]::after{content:" \2197";font-size:.8em}
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 16px #0000}}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.15)}}
+@keyframes bubble{to{transform:translate(40px,30px) scale(1.25)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes netmove{to{background-position:240px 240px}}
+@keyframes rain{to{background-position:0 140px}}
+@keyframes rise{to{background-position:0 -240px}}
+@keyframes scan{from{transform:translateY(-180px)}to{transform:translateY(100vh)}}
+@keyframes prog{to{transform:scaleX(1)}}
+/* Hors cours : animation liee au defilement (navigateurs recents) : barre de progression + apparition des sections */
+@supports (animation-timeline:scroll()){
+html::after{content:"";position:fixed;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--pr),var(--ac));transform:scaleX(0);transform-origin:left;z-index:30;animation:prog linear both;animation-timeline:scroll()}
+section{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%;animation-delay:0s}}
+/* Hors cours : media queries (responsive) */
+@media(max-width:768px){header,main{flex-direction:column}main{padding:.8rem}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Page principale ===== */
+.hero{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.hero dl{flex:1 1 320px;margin:0}
+.hero dt{color:var(--pr);font-family:'Sora',sans-serif;font-size:1.1rem}
+.hero dd{margin:0 0 .8rem;color:var(--mu)}
+.stat{flex:0 0 250px;text-align:center;font:800 2.8rem 'Sora',sans-serif;color:var(--pr);border:2px solid var(--pr);border-radius:22px;padding:1rem;background:linear-gradient(135deg,#d8f3dc,#bae6fd);box-shadow:0 0 0 0 var(--ac);animation:pulse 2.4s infinite}
+.stat small{display:block;font:400 .85rem 'Nunito',sans-serif;color:var(--tx)}
+main{flex-direction:column}
+/* surcharge des variables Bootstrap pour que le tableau suive le theme clair */
+table.table{--bs-table-bg:transparent;--bs-table-color:var(--tx);--bs-table-hover-bg:#ffffff99;--bs-table-hover-color:var(--tx);--bs-table-border-color:var(--line);width:100%}
+caption{color:var(--mu)}
+th{color:var(--pr);font-family:'Sora',sans-serif}
+td:first-child{color:var(--pr);font-weight:700}
+tbody tr{transition:transform .3s}
+tbody tr:hover{transform:scale(1.02)}
+.btn{position:relative;overflow:hidden;font-weight:700;transition:transform .3s}
+.btn.btn-outline-info{--bs-btn-color:var(--pr);--bs-btn-border-color:var(--pr);--bs-btn-hover-bg:var(--pr);--bs-btn-hover-color:#fff;--bs-btn-hover-border-color:var(--pr);--bs-btn-active-bg:var(--ac);--bs-btn-active-border-color:var(--ac);--bs-btn-active-color:var(--pd)}
+.btn:hover{transform:rotate(-4deg) scale(1.1)}
+/* reflet qui traverse le bouton au survol */
+.btn::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(120deg,transparent,#fffa,transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::before{left:130%}
+summary{color:var(--pr);font-weight:700}
